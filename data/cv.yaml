@@ -1,0 +1,109 @@
+# =====================================================================
+#  YOUR CV — this is the only file you need to edit.
+#
+#  Rules (this file is picky about formatting):
+#   - Indentation matters. Use SPACES, never tabs, and line new lines
+#     up exactly like the ones around them.
+#   - Lines starting with # are notes and are ignored.
+#   - If a text contains ": " (colon + space), wrap it in quotes:
+#       title: "Lead: Cloud Team"
+#   - To add a job or certificate, copy an existing one and edit it.
+#   - You can use **bold** and [links](https://example.com) in the
+#     "text" and "bullets" fields.
+# =====================================================================
+
+# Page layout — pick one:
+#   centered  photo, name and links centred on top, your CV below
+#   card      photo, links and "About me" in a box on the left, CV on the right
+#   hero      a wide coloured banner on top with your photo next to your name
+layout: centered
+
+profile:
+  name: Alex Example
+
+  # A line under your name. Delete the line (or put # in front) to hide it.
+  headline: Cloud & Infrastructure Engineer
+
+  # Your photo, inside the "assets" folder. Any size; it is cropped to a
+  # circle automatically. Easiest: upload yours as assets/img/avatar.jpg.
+  photo: img/avatar.jpg
+
+  # Banner picture for the "hero" layout only. Remove the # to use it.
+  # cover: img/cover.jpg
+
+  location: Athens, Greece
+
+  # Your CV as a PDF, inside the "static" folder. Upload it to
+  # static/files/ and put its name here, e.g.  cv: /files/My_CV.pdf
+  # Leave it empty ("") to hide the "Download CV" button.
+  cv: ""
+  cvLabel: Download CV
+
+  # Round icons under your name. Remove the ones you don't need.
+  # Available icons: email, linkedin, github (more can be added — see README).
+  links:
+    - icon: email
+      label: Email
+      url: mailto:alex@example.com
+    - icon: linkedin
+      label: LinkedIn
+      url: https://www.linkedin.com/in/your-profile/
+    - icon: github
+      label: GitHub
+      url: https://github.com/your-username
+
+about:
+  title: About me
+  text: |
+    Write two or three sentences about yourself here: what you do, what you are
+    good at, and what you are looking for. You can use **bold** text.
+
+# ---------------------------------------------------------------------
+# Sections appear on the page in this order. Rename, remove, reorder or
+# add new ones (e.g. "Skills", "Languages") freely.
+#
+# Each item can have:
+#   title     (required)  e.g. your job title
+#   org                   company / school / issuer
+#   dates                 shown in a small badge, any text: "2024 - Now", "Active"
+#   bullets               a list of points
+#   text                  a paragraph instead of (or as well as) bullets
+#   icon                  a different icon for just this item
+#   muted: true           greys it out (e.g. an expired certificate)
+# ---------------------------------------------------------------------
+sections:
+  - title: Experience
+    icon: briefcase
+    items:
+      - title: Senior Cloud Engineer
+        org: Example Corp
+        dates: January 2024 - Current
+        bullets:
+          - Designed and maintained cloud infrastructure for 50+ internal applications.
+          - Led the migration of on-premises servers to the cloud with minimal downtime.
+          - Mentored two junior engineers.
+
+      - title: Systems Administrator
+        org: Sample Ltd
+        dates: June 2020 - December 2023
+        bullets:
+          - Managed Windows and Linux servers, backups and user accounts.
+          - Automated routine tasks, saving the team several hours per week.
+
+  - title: Certifications
+    icon: microsoft
+    items:
+      - title: Example Cloud Certification
+        org: Microsoft
+        dates: Active
+      - title: Older Example Certification
+        org: Microsoft
+        dates: Expired
+        muted: true
+
+  - title: Education
+    icon: graduation-cap
+    items:
+      - title: BSc in Computer Science
+        org: Example University
+        dates: "2020"

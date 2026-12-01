@@ -1,0 +1,22 @@
+# Site settings. Usually you only need to change "title" and "description".
+
+# Your site's address. On GitHub Pages this is filled in automatically,
+# so you can leave it as it is.
+baseURL = "https://example.com/"
+
+# Shown in the browser tab and when the link is shared.
+title = "Alex Example — CV"
+
+# Language of the page (e.g. "en", "el", "de").
+locale = "en"
+
+# ---- Don't change below this line unless you know what you're doing ----
+theme = "cv"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS", "section", "page"]
+
+[params]
+  # One-sentence summary shown by search engines and link previews.
+  description = "Alex Example — Cloud Engineer based in Athens, Greece."
+  # Colour of the browser bar on mobile phones.
+  themeColor = "#14191f"

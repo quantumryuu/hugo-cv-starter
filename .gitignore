@@ -1,0 +1,11 @@
+# Build output
+public/
+resources/_gen/
+.hugo_build.lock
+
+# The theme is downloaded automatically when the site is built (see .github/workflows/deploy.yml).
+# For local previews, clone it into themes/cv — it is not stored in this repository.
+themes/
+
+.DS_Store
+Thumbs.db

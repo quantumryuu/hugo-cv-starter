@@ -126,9 +126,14 @@ Log in where you bought the domain and find the **DNS settings** (sometimes call
 | --------- | ----------- | -------------------------- |
 | **CNAME** | `cv`        | `your-username.github.io`  |
 
-- Replace `your-username` with your GitHub username. Don't add `https://`, and don't add the repository name.
+- Replace `your-username` with your GitHub username.
+- **Only the name, nothing after it.** Even though your site's address is `your-username.github.io/cv/`, the record must be just `your-username.github.io`: no `/cv/`, no `https://`. DNS can't hold a path. GitHub works out which repository to show from the custom domain you enter in Step 2.
 - `cv` is the part before the dot. For `resume.yourname.com` you would write `resume`.
 - If there is a "TTL" field, leave it on the default.
+
+> **Using Cloudflare?** Set **Proxy status** to **DNS only** (grey cloud ☁️), not **Proxied** (orange cloud).
+> While it's proxied, GitHub can't see the record. It shows "DNS check unsuccessful" and can't create the HTTPS certificate.
+> You *can* switch the proxy on later, after **Enforce HTTPS** is ticked. If you do, set Cloudflare's **SSL/TLS** mode to **Full (strict)**, otherwise the page keeps reloading forever. For a CV site, leaving it on DNS only is simplest.
 
 <details>
 <summary>Using the main domain itself (e.g. <code>yourname.com</code>, nothing in front)?</summary>
@@ -149,7 +154,7 @@ Then also add a CNAME with Name `www` pointing to `your-username.github.io`.
 
 1. In your repository, go to **Settings → Pages**.
 2. Under **Custom domain**, type your address (e.g. `cv.yourname.com`) and click **Save**.
-3. GitHub checks the DNS. A green "DNS check successful" can take **anywhere from a few minutes to 24 hours** after you added the record. That's normal; just come back later.
+3. GitHub checks the DNS. A green "DNS check successful" can take **anywhere from a few minutes to 24 hours** after you added the record. That's normal; just come back later and click **Check again**. If you *corrected* a wrong record, GitHub may keep seeing the old one for 5–10 minutes.
 4. When the check passes, tick **Enforce HTTPS**. If it's greyed out, GitHub is still preparing the security certificate; try again in an hour.
 5. Go to the **Actions** tab, click **Publish site**, then **Run workflow**, so the site is rebuilt with the new address.
 
@@ -211,10 +216,20 @@ Your last change has a mistake, and the previous version of your site stays onli
 2. Fix the mistake the same way you edited it. Saving again triggers a new run.
 3. If you're stuck, open `cv.yaml`, click **History**, and look at what changed in your last edit.
 
+**GitHub says "DNS check unsuccessful" / "improperly configured" (InvalidDNSError).**
+- Check the DNS record is exactly: type **CNAME**, name **`cv`**, value **`your-username.github.io`**. Nothing after `.io`: no `/cv/`, no `https://`, no repository name.
+- **On Cloudflare:** the record must be **DNS only** (grey cloud), not **Proxied** (orange cloud).
+- After fixing the record, wait 5–10 minutes and click **Check again**. New records can take up to 24 hours.
+
 **My custom domain shows an error or "site not found".**
-- DNS changes can take up to 24 hours. Wait, then check again.
+- Work through the DNS points just above.
 - In **Settings → Pages**, make sure the custom domain is still filled in.
-- Double-check the DNS record: type **CNAME**, name **`cv`**, value **`your-username.github.io`** (no `https://`, no repository name).
+
+**On my custom domain the page has no colours or the photo is missing.**
+The site was built before the custom domain was set, so it still points to the old address. Go to **Actions → Publish site → Run workflow** and wait for the green ✓.
+
+**"Enforce HTTPS" is greyed out.**
+GitHub creates the security certificate only after the DNS check passes. That usually takes a few minutes to an hour, so refresh the Settings → Pages page later. On Cloudflare, the record must be **DNS only** for this to work.
 
 **I changed something but the site looks the same.**
 Wait for the green ✓ in **Actions**, then refresh the page with `Ctrl + F5` (Windows) or `Cmd + Shift + R` (Mac).
